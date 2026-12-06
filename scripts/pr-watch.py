@@ -251,13 +251,13 @@ _EPOCH = datetime.fromtimestamp(0, tz=timezone.utc)
 # Потолок множеств анти-спама: сброс лучше неограниченного роста в процессе,
 # который живёт сутками.
 _WARN_CAP = 1000
-_WARNED_CREATED_AT = set()
-_WARNED_COMMENT_ID_COLLISIONS = set()
-_WARNED_PR_LIMIT = set()
-_WARNED_TRUNCATED_CLOSE = set()
-_WARNED_CI_SHAPE = set()
-_WARNED_JSON_SHAPE = set()
-_WARNED_PR_MISSING = set()
+_WARNED_CREATED_AT: set[object] = set()
+_WARNED_COMMENT_ID_COLLISIONS: set[object] = set()
+_WARNED_PR_LIMIT: set[object] = set()
+_WARNED_TRUNCATED_CLOSE: set[object] = set()
+_WARNED_CI_SHAPE: set[object] = set()
+_WARNED_JSON_SHAPE: set[object] = set()
+_WARNED_PR_MISSING: set[object] = set()
 # Оба значения гасят «тихую слепоту» на пагинации: gh отдаёт 30 элементов по
 # умолчанию и молча теряет остальное. per_page=100 экономит запросы (watcher
 # опрашивает каждые INTERVAL секунд), --paginate добирает хвост.
@@ -2335,10 +2335,10 @@ def self_test():
         saved_original_stdout = sys.__stdout__
         os.dup2(write_fd, 1)
         try:
-            sys.__stdout__ = None
+            setattr(sys, "__stdout__", None)
             _emit_raw("WATCH_STOPPED repo=owner/name signal=SIGTERM")
         finally:
-            sys.__stdout__ = saved_original_stdout
+            setattr(sys, "__stdout__", saved_original_stdout)
             os.dup2(saved_fd, 1)
             os.close(saved_fd)
             os.close(write_fd)
