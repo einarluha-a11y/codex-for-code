@@ -41,6 +41,10 @@ permissions:
 
 jobs:
   self-test:
+    # Имя несёт токен runtime-works: супервизор целей einar-stack (ADR-runtime-verify-enforce)
+    # признаёт зелёный чек с ним детерминированным не-LLM пруфом. Самотест исполняет
+    # scripts/pr-watch.py — единственный код репозитория (поломка 80b65dbb5a50).
+    name: self-test runtime-works (${{ matrix.python-version }})
     runs-on: ubuntu-24.04  # ubuntu-latest = 26.04 без сборки Python 3.9 (поломка 40324a64a4b2)
     strategy:
       fail-fast: false
