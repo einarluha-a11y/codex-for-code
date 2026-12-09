@@ -41,7 +41,7 @@ permissions:
 
 jobs:
   self-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest = 26.04 без сборки Python 3.9 (поломка 40324a64a4b2)
     strategy:
       fail-fast: false
       matrix:
